@@ -560,7 +560,7 @@ ul, ol {
     color: var(--color-accent);
     border: 1px solid var(--color-border);
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
 }
 
 .research__image-wrapper {
@@ -693,7 +693,7 @@ ul, ol {
 }
 
 .publication__number {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 600;
     margin-right: 4px;
@@ -709,11 +709,18 @@ ul, ol {
 .publication__journal {
     font-size: 0.9rem;
     color: var(--color-text-light);
+}
+
+.publication__journal em {
     font-style: italic;
 }
 
+.publication__journal em .lang-ja {
+    font-style: normal;
+}
+
 .publication__doi {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     margin-top: 8px;
 }
 
@@ -724,7 +731,7 @@ ul, ol {
 }
 
 .publication__pdf {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     margin-top: 8px;
 }
 
@@ -769,7 +776,7 @@ ul, ol {
 }
 
 .cv__fallback {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     margin-top: 8px;
 }
@@ -795,13 +802,13 @@ ul, ol {
 }
 
 .award__number {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 600;
 }
 
 .award__period {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 500;
 }
@@ -814,7 +821,7 @@ ul, ol {
 }
 
 .award__link {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-accent);
     text-decoration: underline;
     white-space: nowrap;
@@ -837,7 +844,7 @@ ul, ol {
 }
 
 .project__period {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 500;
 }
@@ -849,7 +856,7 @@ ul, ol {
 }
 
 .project__number {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 600;
 }
@@ -860,7 +867,7 @@ ul, ol {
 }
 
 .project__link {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-accent);
     text-decoration: underline;
 }
@@ -893,7 +900,7 @@ ul, ol {
 }
 
 .presentation__date {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     font-weight: 500;
 }
@@ -911,18 +918,18 @@ ul, ol {
 }
 
 .presentation__authors {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
 }
 
 .presentation__venue {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-text-light);
     margin-top: 4px;
 }
 
 .presentation__type {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--color-accent);
     background-color: var(--color-chip-bg);
     padding: 4px 12px;
@@ -1034,6 +1041,8 @@ ul, ol {
     gap: 8px;
     color: var(--color-accent);
     font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .contact__link-list a:hover {
