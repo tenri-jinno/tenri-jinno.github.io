@@ -33,7 +33,7 @@
         if (savedTheme !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
         if (savedLang === 'ja') document.documentElement.setAttribute('lang', 'ja');
     </script>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -77,6 +77,7 @@
                 <li><a href="#publications" class="nav__link">Publications</a></li>
                 <li><a href="#awards" class="nav__link">Awards</a></li>
                 <li><a href="#presentations" class="nav__link">Presentations</a></li>
+                <li><a href="#animations" class="nav__link">Animations</a></li>
                 <li><a href="#cv" class="nav__link">Curriculum Vitae</a></li>
                 <li><a href="#career" class="nav__link">Career</a></li>
                 <li><a href="#contact" class="nav__link">Contact</a></li>
@@ -188,37 +189,6 @@
                         </div>
                         <div class="research__image-wrapper">
                             <img src="homepage3.jpg" alt="Research Image" class="research__image">
-                        </div>
-                    </div>
-
-                    <div class="research__simulations">
-                        <h4 class="research__subheading"><span class="lang-ja">シミュレーション結果</span><span class="lang-en">Simulation Results</span> <span class="research__note"><span class="lang-ja">(アニメーションをクリックするとポップアップ再生されます)</span><span class="lang-en">(Click on an animation to play in a popup)</span></span></h4>
-                        <div class="research__simulation-grid">
-                            <div class="research__simulation-item">
-                                <video class="research__video" controls playsinline>
-                                    <source src="pebble_accretion.mp4" type="video/mp4">
-                                </video>
-                                <p class="research__video-title lang-ja">層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)の落下・リング形成を考慮した惑星形成の様子 [Jinno et al., 2023]</p>
-                                <p class="research__video-title lang-en">Planet formation considering the infall and ring formation of up to 1 million pebbles in the laminar region (0.5–3.3 au) [Jinno et al., 2023]</p>
-                            </div>
-                            <div class="research__simulation-item">
-                                <video class="research__video" controls playsinline>
-                                    <source src="split.mp4" type="video/mp4">
-                                </video>
-                                <p class="research__video-title lang-ja">微惑星円盤内で惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2024]</p>
-                                <p class="research__video-title lang-en">A planet migrating through a planetesimal disk via scattering of planetesimals [Jinno et al., 2024]</p>
-                                <p class="research__video-credit lang-ja">令和6年度「富岳」若手課題の研究結果</p>
-                                <p class="research__video-credit lang-en">Research result from FY2024 "Fugaku" Young Researcher Project</p>
-                            </div>
-                            <div class="research__simulation-item">
-                                <video class="research__video" controls playsinline>
-                                    <source src="snap_animation_fast.mp4" type="video/mp4">
-                                </video>
-                                <p class="research__video-title lang-ja">微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2026]</p>
-                                <p class="research__video-title lang-en">Formation of multiple planets from a planetesimal disk and planetary migration through planetesimal scattering [Jinno et al., 2026]</p>
-                                <p class="research__video-credit lang-ja">令和7年度「富岳」若手課題の研究結果</p>
-                                <p class="research__video-credit lang-en">Research result from FY2025 "Fugaku" Young Researcher Project</p>
-                            </div>
                         </div>
                     </div>
 
@@ -653,6 +623,56 @@
             </div>
         </section>
 
+        <!-- Animations Section -->
+        <section class="page section" id="animations">
+            <div class="container">
+                <h2 class="section__title">Animations</h2>
+                <p class="animations__lead"><span class="lang-ja">惑星形成 <i>N</i> 体シミュレーションの結果を可視化したアニメーションです。アニメーションをクリックするとポップアップ再生されます。</span><span class="lang-en">Animations visualizing the results of my planet formation <i>N</i>-body simulations. Click on an animation to play it in a popup.</span></p>
+                <div class="animations__grid">
+                    <figure class="animation">
+                        <video class="animation__video" controls playsinline preload="none" poster="posters/pebble_accretion.jpg">
+                            <source src="pebble_accretion.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="animation__title lang-ja">層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)の落下・リング形成を考慮した惑星形成の様子 [Jinno et al., 2023]</p>
+                            <p class="animation__title lang-en">Planet formation considering the infall and ring formation of up to 1 million pebbles in the laminar region (0.5–3.3 au) [Jinno et al., 2023]</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="animation">
+                        <video class="animation__video" controls playsinline preload="none" poster="posters/split.jpg">
+                            <source src="split.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="animation__title lang-ja">微惑星円盤内で惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2024]</p>
+                            <p class="animation__title lang-en">A planet migrating through a planetesimal disk via scattering of planetesimals [Jinno et al., 2024]</p>
+                            <p class="animation__credit"><span class="lang-ja">令和6年度「富岳」若手課題の研究結果</span><span class="lang-en">Research result from FY2024 "Fugaku" Young Researcher Project</span></p>
+                        </figcaption>
+                    </figure>
+                    <figure class="animation">
+                        <video class="animation__video" controls playsinline preload="none" poster="posters/snap_animation_fast.jpg">
+                            <source src="snap_animation_fast.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="animation__title lang-ja">微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2026]</p>
+                            <p class="animation__title lang-en">Formation of multiple planets from a planetesimal disk and planetary migration through planetesimal scattering [Jinno et al., 2026]</p>
+                            <p class="animation__credit"><span class="lang-ja">令和7年度「富岳」若手課題の研究結果</span><span class="lang-en">Research result from FY2025 "Fugaku" Young Researcher Project</span></p>
+                        </figcaption>
+                    </figure>
+                    <figure class="animation">
+                        <video class="animation__video" controls playsinline preload="none" poster="posters/3d_animation.jpg">
+                            <source src="3d_animation_web.mp4" type="video/mp4">
+                        </video>
+                        <figcaption>
+                            <p class="animation__title lang-ja">微惑星円盤からの惑星形成過程 [Jinno et al., under review]</p>
+                            <p class="animation__title lang-en">Planet formation from a planetesimal disk [Jinno et al., under review]</p>
+                            <p class="animation__credit"><span class="lang-ja">令和8年度「富岳」若手課題・Miyabi 大規模 HPC Challenge の研究結果</span><span class="lang-en">Research result from FY2026 "Fugaku" Young Researcher Project and Miyabi "Large-scale HPC Challenge" Project</span></p>
+                            <p class="animation__credit"><span class="lang-ja">計算コード：<a href="https://github.com/GPLUM-GPUAdmin" target="_blank" rel="noopener noreferrer">GPLUM-GPU</a></span><span class="lang-en">Simulation code: <a href="https://github.com/GPLUM-GPUAdmin" target="_blank" rel="noopener noreferrer">GPLUM-GPU</a></span></p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
         <!-- Curriculum Vitae Section -->
         <section class="page section" id="cv">
             <div class="container">
@@ -935,27 +955,20 @@
         const modalVideoSource = document.getElementById('modalVideoSource');
         const modalVideoTitle = document.getElementById('modalVideoTitle');
         const modalClose = document.querySelector('.video-modal__close');
-        const researchVideos = document.querySelectorAll('.research__video');
+        const animationVideos = document.querySelectorAll('.animation__video');
 
         // Open modal when clicking on a video
-        researchVideos.forEach(video => {
+        animationVideos.forEach(video => {
             video.addEventListener('click', function(e) {
                 e.preventDefault();
 
                 // Get video source
                 const videoSrc = this.querySelector('source').getAttribute('src');
 
-                // Get the visible video title based on current language
-                const titleEl = this.closest('.research__simulation-item').querySelector('.research__video-title:not([style*="display: none"])');
-                const currentLang = htmlEl.getAttribute('lang') || 'en';
-                const titles = this.closest('.research__simulation-item').querySelectorAll('.research__video-title');
-                let videoTitle = '';
-                titles.forEach(t => {
-                    if ((currentLang === 'ja' && t.classList.contains('lang-ja')) ||
-                        (currentLang === 'en' && t.classList.contains('lang-en'))) {
-                        videoTitle = t.textContent;
-                    }
-                });
+                // Get the video title in the current language
+                const currentLang = htmlEl.getAttribute('lang') === 'ja' ? 'ja' : 'en';
+                const titleEl = this.closest('.animation').querySelector('.animation__title.lang-' + currentLang);
+                const videoTitle = titleEl ? titleEl.textContent : '';
 
                 // Set modal video source and title
                 modalVideoSource.setAttribute('src', videoSrc);

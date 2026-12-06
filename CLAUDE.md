@@ -185,14 +185,14 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
   - セクション左に3pxボーダー
   - 角丸カード（8px）
   - 控えめなシャドウ
-  - レスポンシブ対応（720px以下でハンバーガーメニュー）
+  - レスポンシブ対応（1200px以下でハンバーガーメニュー。タブ8個とトグル2個を1行に並べるには約1150px必要なため）
 
 ---
 
 ## ページ構成
 
 ### ナビゲーション動作
-- ナビメニュー（Home, Publications, Awards, Presentations, Curriculum Vitae, Career, Contact）をクリックすると、該当ページのみが表示される
+- ナビメニュー（Home, Publications, Awards, Presentations, Animations, Curriculum Vitae, Career, Contact）をクリックすると、該当ページのみが表示される
 - 他のページは非表示になる（display: none）
 - **Homeページ**: Hero + About + Research を含む（スクロールで閲覧）
 - 初期表示は Homeページ
@@ -200,7 +200,7 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 
 ### 1. ヘッダー/ナビゲーション
 - 固定ヘッダー（homepage2.png を背景に使用）
-- メニュー: Home, Publications, Awards, Presentations, Curriculum Vitae, Career, Contact
+- メニュー: Home, Publications, Awards, Presentations, Animations, Curriculum Vitae, Career, Contact
 
 ### 2. Home ページ（Hero + About + Research）
 #### Hero セクション
@@ -218,10 +218,7 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 - 研究概要（homepage3.jpg をサイドに配置）
 - 研究キーワード
 - 修士論文ダウンロードリンク（master_thesis_final.pdf）
-- シミュレーション結果（3つの動画を横並びで配置、順番: 2023→2024→2026）
-  - pebble_accretion.mp4: 「層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)の落下・リング形成を考慮した惑星形成の様子 [Jinno et al., 2023]」
-  - split.mp4: 「微惑星円盤内で惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2024]」令和6年度「富岳」若手課題の研究結果
-  - snap_animation_fast.mp4: 「微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2026]」令和7年度「富岳」若手課題の研究結果
+- シミュレーション結果の動画は Animations ページに置く（Home には置かない）
 
 ### 4. Publications / 論文セクション
 - 各見出しの後ろに本数を括弧で表示（例: First Authored (5)）。共著の見出しだけ第2著者・第3著者・その他の内訳も付ける。ページ内の論文リストから JS で自動集計する（著者行の <strong> の位置で判定）
@@ -236,6 +233,17 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 ### 6. Presentations / 研究発表セクション
 - 国際学会発表（著者名付き）
 - 国内学会発表（著者名付き）
+
+### 6.3. Animations / アニメーションセクション
+- シミュレーション結果の動画を2列グリッド（768px以下は1列）で並べる。順番は古い順: 2023→2024→2026→under review
+- 動画をクリックするとポップアップ（モーダル）で再生される
+- 各動画は preload="none" とし、サムネイルは posters/ の静止画を poster 属性で表示する（ページを開いただけでは動画を読み込まない）
+  - pebble_accretion.mp4: 「層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)の落下・リング形成を考慮した惑星形成の様子 [Jinno et al., 2023]」
+  - split.mp4: 「微惑星円盤内で惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2024]」令和6年度「富岳」若手課題の研究結果
+  - snap_animation_fast.mp4: 「微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2026]」令和7年度「富岳」若手課題の研究結果
+  - 3d_animation_web.mp4: 「微惑星円盤からの惑星形成過程 [Jinno et al., under review]」令和8年度「富岳」若手課題・Miyabi 大規模 HPC Challenge の研究結果。計算コードは GPLUM-GPU
+- 3d_animation_web.mp4 は元動画 3d_animation.mp4（176 MB、1080p・60fps）を Web 用に再エンコードしたもの（1080p・30fps、約58 MB）。GitHub は100 MBを超えるファイルを push できないため、元動画は .gitignore で除外している。作り直すときは:
+  `ffmpeg -i 3d_animation.mp4 -an -vf fps=30 -c:v libx264 -preset slow -crf 26 -profile:v high -level 4.0 -pix_fmt yuv420p -movflags +faststart 3d_animation_web.mp4`
 
 ### 6.5. Curriculum Vitae セクション
 - 英文 Academic CV（cv.pdf、A4・2ページ）を iframe で埋め込み表示。別タブで開く／ダウンロードのボタン付き
@@ -264,9 +272,11 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 | profile.png | プロフィール写真 | About/自己紹介セクション |
 | homepage2.png | ヘッダー背景画像 | ヘッダー |
 | homepage3.jpg | 研究イメージ画像 | Research/研究概要（サイドに配置） |
-| pebble_accretion.mp4 | 2023年論文の結果動画「層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)から、ダスト落下・リング形成を考慮した惑星形成過程をシミュレーション」 | Research/シミュレーション結果 |
-| split.mp4 | 2024年論文の結果動画「微惑星円盤内で惑星が微惑星を散乱しながら移動する様子」 | Research/シミュレーション結果 |
-| snap_animation_fast.mp4 | 2026年論文の結果動画「微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子」 | Research/シミュレーション結果 |
+| pebble_accretion.mp4 | 2023年論文の結果動画「層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)から、ダスト落下・リング形成を考慮した惑星形成過程をシミュレーション」 | Animations |
+| split.mp4 | 2024年論文の結果動画「微惑星円盤内で惑星が微惑星を散乱しながら移動する様子」 | Animations |
+| snap_animation_fast.mp4 | 2026年論文の結果動画「微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子」 | Animations |
+| 3d_animation_web.mp4 | 査読中論文の結果動画「微惑星円盤からの惑星形成過程」（GPLUM-GPU、Web用に圧縮したもの） | Animations |
+| posters/*.jpg | 各動画のサムネイル静止画 | Animations |
 | master_thesis_final.pdf | 修士学位論文（全135ページ） | Research/ダウンロードリンク |
 
 ---
@@ -282,9 +292,11 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 ├── profile.png                # プロフィール写真（自己紹介）
 ├── homepage2.png              # ヘッダー背景画像
 ├── homepage3.jpg              # 研究イメージ画像（研究概要サイド）
-├── pebble_accretion.mp4       # 2023年論文結果動画（シミュレーション結果）
-├── split.mp4                  # 2024年論文結果動画（シミュレーション結果）
-├── snap_animation_fast.mp4    # 2026年論文結果動画（シミュレーション結果）
+├── pebble_accretion.mp4       # 2023年論文結果動画（Animations）
+├── split.mp4                  # 2024年論文結果動画（Animations）
+├── snap_animation_fast.mp4    # 2026年論文結果動画（Animations）
+├── 3d_animation_web.mp4       # 査読中論文の結果動画（Animations、Web用圧縮版）
+├── posters/                   # 動画のサムネイル静止画
 ├── cv.html                    # Academic CV の原稿（印刷用HTML）
 ├── cv.pdf                     # Academic CV（cv.html から生成）
 └── master_thesis_final.pdf    # 修士学位論文
@@ -296,7 +308,7 @@ GitHub Pages用の学術プロフィールページを作成するプロジェ�
 ### レスポンシブ対応
 - デスクトップ（960px以上）
 - タブレット/モバイル（959px以下）
-- ハンバーガーメニュー（720px以下）
+- ハンバーガーメニュー（1200px以下）
 
 ---
 
