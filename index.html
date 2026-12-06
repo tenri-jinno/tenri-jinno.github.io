@@ -33,7 +33,7 @@
         if (savedTheme !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
         if (savedLang === 'ja') document.documentElement.setAttribute('lang', 'ja');
     </script>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -630,18 +630,20 @@
                 <p class="animations__lead"><span class="lang-ja">惑星形成 <i>N</i> 体シミュレーションの結果を可視化したアニメーションです。アニメーションをクリックするとポップアップ再生されます。</span><span class="lang-en">Animations visualizing the results of my planet formation <i>N</i>-body simulations. Click on an animation to play it in a popup.</span></p>
                 <div class="animations__grid">
                     <figure class="animation">
-                        <video class="animation__video" controls playsinline preload="none" poster="posters/pebble_accretion.jpg">
-                            <source src="pebble_accretion.mp4" type="video/mp4">
-                        </video>
+                        <button type="button" class="animation__thumb" data-video="pebble_accretion.mp4" aria-label="Play animation">
+                            <img src="posters/pebble_accretion.jpg" alt="" loading="lazy">
+                            <span class="animation__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        </button>
                         <figcaption>
                             <p class="animation__title lang-ja">層流領域内(0.5〜3.3 au)で最大100万体の小石(ペブル)の落下・リング形成を考慮した惑星形成の様子 [Jinno et al., 2023]</p>
                             <p class="animation__title lang-en">Planet formation considering the infall and ring formation of up to 1 million pebbles in the laminar region (0.5–3.3 au) [Jinno et al., 2023]</p>
                         </figcaption>
                     </figure>
                     <figure class="animation">
-                        <video class="animation__video" controls playsinline preload="none" poster="posters/split.jpg">
-                            <source src="split.mp4" type="video/mp4">
-                        </video>
+                        <button type="button" class="animation__thumb" data-video="split.mp4" aria-label="Play animation">
+                            <img src="posters/split.jpg" alt="" loading="lazy">
+                            <span class="animation__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        </button>
                         <figcaption>
                             <p class="animation__title lang-ja">微惑星円盤内で惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2024]</p>
                             <p class="animation__title lang-en">A planet migrating through a planetesimal disk via scattering of planetesimals [Jinno et al., 2024]</p>
@@ -649,9 +651,10 @@
                         </figcaption>
                     </figure>
                     <figure class="animation">
-                        <video class="animation__video" controls playsinline preload="none" poster="posters/snap_animation_fast.jpg">
-                            <source src="snap_animation_fast.mp4" type="video/mp4">
-                        </video>
+                        <button type="button" class="animation__thumb" data-video="snap_animation_fast.mp4" aria-label="Play animation">
+                            <img src="posters/snap_animation_fast.jpg" alt="" loading="lazy">
+                            <span class="animation__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        </button>
                         <figcaption>
                             <p class="animation__title lang-ja">微惑星円盤からの複数惑星の形成過程と惑星が微惑星を散乱しながら移動する様子 [Jinno et al., 2026]</p>
                             <p class="animation__title lang-en">Formation of multiple planets from a planetesimal disk and planetary migration through planetesimal scattering [Jinno et al., 2026]</p>
@@ -659,9 +662,10 @@
                         </figcaption>
                     </figure>
                     <figure class="animation">
-                        <video class="animation__video" controls playsinline preload="none" poster="posters/3d_animation.jpg">
-                            <source src="3d_animation_web.mp4" type="video/mp4">
-                        </video>
+                        <button type="button" class="animation__thumb" data-video="3d_animation_web.mp4" aria-label="Play animation">
+                            <img src="posters/3d_animation.jpg" alt="" loading="lazy">
+                            <span class="animation__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+                        </button>
                         <figcaption>
                             <p class="animation__title lang-ja">微惑星円盤からの惑星形成過程 [Jinno et al., under review]</p>
                             <p class="animation__title lang-en">Planet formation from a planetesimal disk [Jinno et al., under review]</p>
@@ -955,32 +959,29 @@
         const modalVideoSource = document.getElementById('modalVideoSource');
         const modalVideoTitle = document.getElementById('modalVideoTitle');
         const modalClose = document.querySelector('.video-modal__close');
-        const animationVideos = document.querySelectorAll('.animation__video');
+        const animationThumbs = document.querySelectorAll('.animation__thumb');
+        let lastThumb = null;
 
-        // Open modal when clicking on a video
-        animationVideos.forEach(video => {
-            video.addEventListener('click', function(e) {
-                e.preventDefault();
-
-                // Get video source
-                const videoSrc = this.querySelector('source').getAttribute('src');
-
-                // Get the video title in the current language
+        // Open the modal and start playing when a thumbnail is clicked
+        animationThumbs.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Title in the current language
                 const currentLang = htmlEl.getAttribute('lang') === 'ja' ? 'ja' : 'en';
                 const titleEl = this.closest('.animation').querySelector('.animation__title.lang-' + currentLang);
-                const videoTitle = titleEl ? titleEl.textContent : '';
 
-                // Set modal video source and title
-                modalVideoSource.setAttribute('src', videoSrc);
-                modalVideoTitle.textContent = videoTitle;
+                modalVideoSource.setAttribute('src', this.dataset.video);
+                modalVideo.setAttribute('poster', this.querySelector('img').getAttribute('src'));
+                modalVideoTitle.textContent = titleEl ? titleEl.textContent : '';
                 modalVideo.load();
 
                 // Show modal
+                lastThumb = this;
                 videoModal.classList.add('video-modal--active');
                 document.body.style.overflow = 'hidden';
+                modalClose.focus();
 
-                // Pause the original video
-                this.pause();
+                const playing = modalVideo.play();
+                if (playing && playing.catch) playing.catch(function() {});
             });
         });
 
@@ -989,7 +990,10 @@
             videoModal.classList.remove('video-modal--active');
             document.body.style.overflow = '';
             modalVideo.pause();
-            modalVideoSource.setAttribute('src', '');
+            modalVideoSource.removeAttribute('src');
+            modalVideo.removeAttribute('poster');
+            modalVideo.load();
+            if (lastThumb) lastThumb.focus();
         }
 
         modalClose.addEventListener('click', closeVideoModal);
